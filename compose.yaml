@@ -1,0 +1,12 @@
+services:
+  travel-planner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: intern-deploy/ai-travel-planner:v1
+    container_name: intern-deploy-travel-planner
+    ports:
+      - "5001:5000"
+    env_file:
+      - .env
+    restart: unless-stopped
